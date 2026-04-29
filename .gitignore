@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+logs/
+*.joblib        # Don't commit the model — store it in the repo or use Git LFS
+.pytest_cache/
+.DS_Store

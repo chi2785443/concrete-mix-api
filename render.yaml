@@ -1,0 +1,30 @@
+# render.yaml — Render reads this file to configure your web service automatically.
+# Commit this to your repo root. When you connect Render to GitHub, it picks this up.
+#
+# Render free tier:
+#   - 512 MB RAM, shared CPU
+#   - Spins down after 15 min of inactivity (first request after sleep takes ~30s)
+#   - 750 free hours/month
+
+services:
+  - type: web
+    name: concrete-mix-api
+    runtime: docker               # Tell Render to use our Dockerfile
+    dockerfilePath: ./Dockerfile  # Path to Dockerfile in repo
+    plan: free                    # Free tier
+
+    envVars:
+      - key: MODEL_PATH
+        value: model/concrete_mix_rf_model.joblib
+      - key: MODEL_VERSION
+        value: 1.0.0
+      - key: PREDICTION_LOG
+        value: logs/predictions.jsonl
+
+    # Render free tier doesn't support persistent disks.
+    # The prediction log resets on each deploy — that's acceptable for basic monitoring.
+    # For persistent logs, upgrade to a paid plan and add a disk:
+    # disk:
+    #   name: logs-disk
+    #   mountPath: /home/appuser/app/logs
+    #   sizeGB: 1
